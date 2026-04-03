@@ -54,13 +54,6 @@ XLib is a library mod for:
 - Read [Progression](Progression) only if you want trees, points, counters, or node rewards.
 - Keep [Events, Commands, and Testing](Events-Commands-and-Testing) open while validating your addon or building admin flows.
 
-## Current Limits
-
-- There is no first-class named preset profile object yet; mode presets still live as per-player attachment data.
-- The built-in progression screen is still a list/detail UI, not a graph canvas.
-- Ability-attributed kill progression still depends on addon code recording the hit through `AbilityCombatTracker`.
-- `blockExternalStorage()` is strong for player-driven inventory paths, but it is not a universal hook for every possible external inventory system another mod might add.
-
 ## Packaging Note
 
 XLib's NeoForge mod-list icon is loaded from `src/main/resources/xlib.png` through `logoFile="xlib.png"` in `META-INF/neoforge.mods.toml`.
