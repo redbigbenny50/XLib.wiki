@@ -2,11 +2,13 @@
 
 This document is now the release-facing wiki home for XLib.
 
-Use [README.md](https://github.com/redbigbenny50/XLIb/blob/main/README.md) for the short repository overview. Use [CODEBASE_MAP.md](https://github.com/redbigbenny50/XLIb/blob/main/docs/CODEBASE_MAP.md) when you need the file-level subsystem map. Use the pages below for addon-author documentation. Local maintainer artifacts like `CODEX_ACTIVITY_LOG.md` are intentionally not part of the published library docs.
+Use [README.md](https://github.com/redbigbenny50/XLib/blob/main/README.md) for the short repository overview. Use [CODEBASE_MAP.md](https://github.com/redbigbenny50/XLib/blob/main/docs/CODEBASE_MAP.md) when you need the file-level subsystem map. Use the pages below for addon-author documentation. Local maintainer artifacts like `CODEX_ACTIVITY_LOG.md` are intentionally not part of the published library docs.
 
 Runtime `logs/` output from local dev/game runs is also intentionally excluded from the published repo.
 
 Maintainers can mirror this docs set into the separate GitHub wiki repository with `tools/Sync-GitHubWiki.ps1` once the GitHub wiki has been bootstrapped with its first page in the web UI.
+
+XLib's repository license is `All Rights Reserved`. This documentation describes the API surface and runtime behavior, but it does not grant reuse or redistribution rights.
 
 ## Start Here
 
@@ -53,6 +55,13 @@ XLib is a library mod for:
 - Read [Grants, Items, and Recipes](Grants-Items-and-Recipes) when your addon needs source-tracked content unlocks or managed items.
 - Read [Progression](Progression) only if you want trees, points, counters, or node rewards.
 - Keep [Events, Commands, and Testing](Events-Commands-and-Testing) open while validating your addon or building admin flows.
+
+## Current Limits
+
+- There is no first-class named preset profile object yet; mode presets still live as per-player attachment data.
+- The built-in progression screen is still a list/detail UI, not a graph canvas.
+- Ability-attributed kill progression still depends on addon code recording the hit through `AbilityCombatTracker`.
+- `blockExternalStorage()` is strong for player-driven inventory paths, but it is not a universal hook for every possible external inventory system another mod might add.
 
 ## Packaging Note
 

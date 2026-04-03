@@ -10,5 +10,5 @@
 
 ## Repo Docs
 
-- [README](https://github.com/redbigbenny50/XLIb/blob/main/README.md)
-- [Codebase Map](https://github.com/redbigbenny50/XLIb/blob/main/docs/CODEBASE_MAP.md)
+- [README](https://github.com/redbigbenny50/XLib/blob/main/README.md)
+- [Codebase Map](https://github.com/redbigbenny50/XLib/blob/main/docs/CODEBASE_MAP.md)
