@@ -1,1 +1,67 @@
-bootstrap
+# XLib Wiki
+
+This document is now the release-facing wiki home for XLib.
+
+Use [README.md](https://github.com/redbigbenny50/XLIb/blob/main/README.md) for the short repository overview. Use [CODEBASE_MAP.md](https://github.com/redbigbenny50/XLIb/blob/main/docs/CODEBASE_MAP.md) when you need the file-level subsystem map. Use the pages below for addon-author documentation. Local maintainer artifacts like `CODEX_ACTIVITY_LOG.md` are intentionally not part of the published library docs.
+
+Runtime `logs/` output from local dev/game runs is also intentionally excluded from the published repo.
+
+Maintainers can mirror this docs set into the separate GitHub wiki repository with `tools/Sync-GitHubWiki.ps1` once the GitHub wiki has been bootstrapped with its first page in the web UI.
+
+## Start Here
+
+1. [Getting Started](Getting-Started)
+2. [Abilities and Loadouts](Abilities-and-Loadouts)
+3. [Modes and Combos](Modes-and-Combos)
+4. [Grants, Items, and Recipes](Grants-Items-and-Recipes)
+5. [Progression](Progression)
+6. [Events, Commands, and Testing](Events-Commands-and-Testing)
+
+## What XLib Covers
+
+XLib is a library mod for:
+
+- active combat abilities with cooldowns, charges, resource costs, and slot assignment
+- base loadouts plus player-authored mode-specific presets
+- modes, forms, and stances with overlays, exclusivity, transforms, cycle groups, and cooldown scaling
+- combo windows and branching combo follow-ups
+- source-tracked ability, passive, item, and recipe grants
+- managed granted items with storage policy enforcement
+- exact and selector-based recipe restrictions with JEI/EMI integration
+- an optional progression module for point, counter, track, and node systems
+
+## Quick Mental Model
+
+- Grants answer ownership: can the player use or receive something at all?
+- Loadouts answer equipment: which abilities are currently bound to combat slots?
+- Modes modify runtime state: overlays, bundles, transforms, stackable layers, or mode-specific presets.
+- Combos open temporary follow-up windows and can branch to different follow-ups based on conditions.
+- Progression is optional and projects rewards back into the same source-tracked grant systems instead of replacing them.
+
+## Release Highlights
+
+- Branching combo chains are already supported with `ComboChainDefinition.builder(...).branch(...)`.
+- Player-authored mode presets are built into the loadout system and configurable in the ability menu.
+- Recipe restrictions now support exact ids, selectors, advancement-backed unlocks, cached rule resolution, and live viewer sync.
+- Granted items now have explicit external-storage policy control instead of only best-effort cleanup.
+- The built-in docs are now split into topic pages so the project can read like a library wiki on GitHub and CurseForge.
+
+## Recommended Reading Order
+
+- Read [Getting Started](Getting-Started) first if you are new to XLib.
+- Read [Abilities and Loadouts](Abilities-and-Loadouts) and [Modes and Combos](Modes-and-Combos) next if you are building a combat addon.
+- Read [Grants, Items, and Recipes](Grants-Items-and-Recipes) when your addon needs source-tracked content unlocks or managed items.
+- Read [Progression](Progression) only if you want trees, points, counters, or node rewards.
+- Keep [Events, Commands, and Testing](Events-Commands-and-Testing) open while validating your addon or building admin flows.
+
+## Current Limits
+
+- There is no first-class named preset profile object yet; mode presets still live as per-player attachment data.
+- The built-in progression screen is still a list/detail UI, not a graph canvas.
+- Ability-attributed kill progression still depends on addon code recording the hit through `AbilityCombatTracker`.
+- `blockExternalStorage()` is strong for player-driven inventory paths, but it is not a universal hook for every possible external inventory system another mod might add.
+
+## Packaging Note
+
+XLib's NeoForge mod-list icon is loaded from `src/main/resources/xlib.png` through `logoFile="xlib.png"` in `META-INF/neoforge.mods.toml`.
+
